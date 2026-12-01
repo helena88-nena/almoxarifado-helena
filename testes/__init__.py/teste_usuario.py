@@ -1,6 +1,3 @@
-# teste_usuario.py — testa a classe Usuario
-
-
 from usuarios.usuario import Usuario
 
 

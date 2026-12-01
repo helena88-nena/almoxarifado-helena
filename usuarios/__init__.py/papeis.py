@@ -1,6 +1,3 @@
-# papeis.py — cargos do sistema
-
-
 PERMISSOES = {
     "solicitante": [
         "ver_produtos",
