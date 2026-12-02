@@ -25,6 +25,20 @@ class SolicitacaoCompra:
         self._registrar(solicitante, "Solicitação aberta")
 
 
+    @classmethod
+    def do_banco(cls, linha, itens, historico):
+        pedido = cls(
+            linha["numero"],
+            linha["unidade"],
+            linha["solicitante"],
+            linha["supervisor"]
+        )
+        pedido.status = linha["status"]
+        pedido.itens = itens
+        pedido.historico = historico
+        return pedido
+
+
     # Guarda uma mudança no histórico
     def _registrar(self, quem, nota):
         self.historico.append({
@@ -114,3 +128,4 @@ class SolicitacaoCompra:
             "itens": self.itens,
             "historico": self.historico
         }
+        
